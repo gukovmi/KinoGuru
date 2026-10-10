@@ -11,7 +11,7 @@ dependencies {
     kapt libraries.daggerCompiler
 
     testImplementation libraries.junitJupiter
-    testImplementation libraries.mockitoInline
+    testImplementation libraries.mockitoCore
     testImplementation libraries.mockitoJunit
     testImplementation libraries.mockitoKotlin
 }

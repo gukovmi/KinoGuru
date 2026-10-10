@@ -1,8 +1,9 @@
 apply from: "$rootDir/dependencies.gradle"
 
 dependencies {
-    implementation libraries.androidxArchCoreRuntime
-    implementation libraries.junitJupiter
-    implementation libraries.kotlinxCoroutinesTest
-    implementation libraries.mockitoKotlin
+    api libraries.androidxArchCoreRuntime
+    api libraries.junitJupiter
+    api libraries.kotlinxCoroutinesTest
+    api libraries.mockitoCore
+    api libraries.mockitoKotlin
 }

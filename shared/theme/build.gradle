@@ -11,7 +11,7 @@ dependencies {
     implementation libraries.gson
 
     testImplementation libraries.junitJupiter
-    testImplementation libraries.mockitoInline
+    testImplementation libraries.mockitoCore
     testImplementation libraries.mockitoJunit
     testImplementation libraries.mockitoKotlin
     testImplementation libraries.kotlinxCoroutinesTest

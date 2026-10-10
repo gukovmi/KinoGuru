@@ -15,5 +15,5 @@ dependencies {
     testImplementation libraries.junitJupiter
     testImplementation libraries.mockitoJunit
     testImplementation libraries.mockitoKotlin
-    testImplementation libraries.mockitoInline
+    testImplementation libraries.mockitoCore
 }

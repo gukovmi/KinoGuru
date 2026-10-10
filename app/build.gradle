@@ -39,6 +39,7 @@ dependencies {
     implementation platform(libraries.firebaseBom)
 
     testImplementation libraries.junitJupiter
+    testImplementation libraries.mockitoCore
     testImplementation libraries.mockitoKotlin
     androidTestImplementation libraries.androidxTestJunit
     androidTestImplementation libraries.espresso
