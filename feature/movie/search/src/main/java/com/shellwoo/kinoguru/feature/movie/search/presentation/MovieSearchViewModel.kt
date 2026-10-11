@@ -68,12 +68,8 @@ class MovieSearchViewModel @Inject constructor(
 
     private fun handleSearchQuery(value: String) {
         if (value == SEARCH_QUERY_EMPTY) {
-            _state.value = currentContentState?.copy(
-                query = SEARCH_QUERY_EMPTY,
-                searchState = SearchState.None,
-            )
+            _state.value = currentContentState?.copy(searchState = SearchState.None)
         } else {
-            _state.value = currentContentState?.copy(query = value)
             search()
         }
     }
@@ -120,6 +116,8 @@ class MovieSearchViewModel @Inject constructor(
         }
 
     fun setQuery(query: String) {
+        val currentContentState = _state.value as? ScreenState.Content ?: return
+        _state.value = currentContentState.copy(query = query)
         searchQuery.tryEmit(query)
     }
 

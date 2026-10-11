@@ -3,6 +3,7 @@ package com.shellwoo.kinoguru.core.ui.ext
 import android.os.Build
 import android.view.View
 import android.view.WindowInsets
+import androidx.compose.ui.geometry.Offset
 
 const val POINT_ARGS_NUMBER = 2
 const val X_POSITION = 0
@@ -18,6 +19,15 @@ fun View.getLeftOnWindow(): Int {
     val point = IntArray(POINT_ARGS_NUMBER)
     getLocationInWindow(point)
     return point[X_POSITION]
+}
+
+fun View.getScreenOffset(): Offset {
+    val point = IntArray(POINT_ARGS_NUMBER)
+    getLocationOnScreen(point)
+    return Offset(
+        x = point[X_POSITION].toFloat(),
+        y = point[Y_POSITION].toFloat(),
+    )
 }
 
 fun View.getInsetTop(): Int =

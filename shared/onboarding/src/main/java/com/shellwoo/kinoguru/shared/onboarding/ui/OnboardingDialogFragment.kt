@@ -12,30 +12,33 @@ import com.shellwoo.kinoguru.design.resource.AppTheme
 import com.shellwoo.kinoguru.design.resource.R as designResourceR
 
 const val DESCRIPTION_KEY = "DESCRIPTION_KEY"
+const val TARGET_RECT_KEY = "TARGET_RECT_KEY"
 private var Bundle.description: String
     get() = getString(DESCRIPTION_KEY) ?: ""
     set(value) = putString(DESCRIPTION_KEY, value)
 
-class OnboardingDialogFragment : DialogFragment() {
+private var Bundle.targetRect: TargetRect
+    get() = getSerializable(TARGET_RECT_KEY) as TargetRect
+    set(value) = putSerializable(TARGET_RECT_KEY, value)
 
-    private var targetView: View? = null
+class OnboardingDialogFragment : DialogFragment() {
 
     companion object {
 
         private const val ONBOARDING_DIALOG_TAG = "ONBOARDING_DIALOG_TAG"
 
-        fun show(fragmentManager: FragmentManager, targetView: View, description: String) {
+        fun show(fragmentManager: FragmentManager, targetRect: TargetRect, description: String) {
             fragmentManager.beginTransaction()
-                .add(newInstance(description, targetView), ONBOARDING_DIALOG_TAG)
+                .add(newInstance(description, targetRect), ONBOARDING_DIALOG_TAG)
                 .commit()
         }
 
-        private fun newInstance(description: String, targetView: View): OnboardingDialogFragment =
+        private fun newInstance(description: String, targetRect: TargetRect): OnboardingDialogFragment =
             OnboardingDialogFragment().apply {
                 arguments = Bundle().apply {
                     this.description = description
+                    this.targetRect = targetRect
                 }
-                this.targetView = targetView
             }
     }
 
@@ -52,13 +55,11 @@ class OnboardingDialogFragment : DialogFragment() {
         setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         setContent {
             AppTheme {
-                targetView?.let { targetView ->
-                    Onboarding(
-                        target = targetView,
-                        description = requireNotNull(arguments?.description),
-                        onOkClick = ::dismiss,
-                    )
-                }
+                Onboarding(
+                    targetRect = requireNotNull(arguments?.targetRect),
+                    description = requireNotNull(arguments?.description),
+                    onOkClick = ::dismiss,
+                )
             }
         }
     }

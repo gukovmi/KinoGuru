@@ -1,5 +1,5 @@
+apply from: "$rootDir/compose.gradle"
 apply from: "$rootDir/dependencies.gradle"
-apply from: "$rootDir/viewBinding.gradle"
 
 dependencies {
     implementation project(":core-coroutines")
@@ -8,6 +8,13 @@ dependencies {
     implementation project(":core-presentation")
     implementation project(":core-ui")
     implementation project(":design-resource")
+    implementation project(":design-uikit")
+
+    implementation libraries.composeMaterial
+    implementation libraries.composeFoundation
+    implementation libraries.composeUiTooling
+    implementation libraries.glideCompose
+    implementation libraries.shimmerCompose
     implementation project(":shared-error")
     implementation project(":shared-movie")
     implementation project(":shared-language")
@@ -19,11 +26,7 @@ dependencies {
     implementation libraries.datastorePreferences
     implementation libraries.dagger
     kapt libraries.daggerCompiler
-    implementation libraries.facebookShimmer
-    implementation libraries.glide
     implementation libraries.gson
-    implementation libraries.material
-    implementation libraries.recyclerViewAnimators
     implementation libraries.retrofit
 
     testImplementation project(":core-test-unit")
