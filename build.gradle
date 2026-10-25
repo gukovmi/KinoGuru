@@ -50,16 +50,20 @@ subprojects {
         }
     }
 
-    apply plugin: "kotlin-android"
     apply plugin: "com.google.devtools.ksp"
 
     android {
-        namespace "com.shellwoo.kinoguru.${name.replace("-", ".")}"
+        namespace = "com.shellwoo.kinoguru.${name.replace("-", ".")}"
+
+        compileSdk rootProject.ext.compileSdkVer
 
         defaultConfig {
-            compileSdk compileSdkVer
-            minSdk minSdkVer
-            targetSdk targetSdkVer
+            minSdk rootProject.ext.minSdkVer
+            targetSdk rootProject.ext.targetSdkVer
+        }
+
+        buildFeatures {
+            buildConfig = true
         }
 
         compileOptions {
@@ -67,17 +71,17 @@ subprojects {
             targetCompatibility JavaVersion.VERSION_17
         }
 
-        kotlinOptions {
-            jvmTarget = '17'
-        }
-
-        packagingOptions {
+        packaging {
             resources {
                 excludes += "/META-INF/{AL2.0,LGPL2.1}"
                 merges += "META-INF/LICENSE.md"
                 merges += "META-INF/LICENSE-notice.md"
             }
         }
+    }
+
+    dependencies {
+        testRuntimeOnly rootProject.ext.libraries.junitPlatformLauncher
     }
 
     tasks.withType(Test) {

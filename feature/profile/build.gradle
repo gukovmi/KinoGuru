@@ -1,3 +1,4 @@
+apply from: "$rootDir/dependencies.gradle"
 apply from: "$rootDir/compose.gradle"
 apply from: "$rootDir/dependencies.gradle"
 
@@ -22,6 +23,7 @@ dependencies {
     ksp libraries.daggerCompiler
     implementation libraries.datastorePreferences
     implementation libraries.firebaseAuthKtx
+    implementation platform(libraries.firebaseBom)
     implementation libraries.glideCompose
 
     testImplementation project(":core-test-unit")
