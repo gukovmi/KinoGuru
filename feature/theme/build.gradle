@@ -15,7 +15,7 @@ dependencies {
     implementation libraries.composeMaterial
     implementation libraries.composeUiTooling
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
     implementation libraries.datastorePreferences
 
     testImplementation project(":core-test-unit")

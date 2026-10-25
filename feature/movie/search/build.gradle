@@ -25,7 +25,7 @@ dependencies {
     implementation libraries.cicerone
     implementation libraries.datastorePreferences
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
     implementation libraries.gson
     implementation libraries.retrofit
 

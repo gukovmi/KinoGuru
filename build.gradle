@@ -14,6 +14,7 @@ buildscript {
         classpath(classpaths.googleServicesPlugin)
         classpath(classpaths.kotlinComposePlugin)
         classpath(classpaths.kotlinGradlePlugin)
+        classpath(classpaths.kspGradlePlugin)
     }
 }
 
@@ -50,7 +51,7 @@ subprojects {
     }
 
     apply plugin: "kotlin-android"
-    apply plugin: "kotlin-kapt"
+    apply plugin: "com.google.devtools.ksp"
 
     android {
         namespace "com.shellwoo.kinoguru.${name.replace("-", ".")}"

@@ -13,7 +13,7 @@ dependencies {
     implementation libraries.composeFoundation
     implementation libraries.composeUiTooling
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
 
     testImplementation project(":core-test-unit")
     testImplementation libraries.junitJupiter

@@ -20,7 +20,7 @@ dependencies {
     implementation libraries.composeFoundation
     implementation libraries.composeUiTooling
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
     implementation libraries.glide
     implementation libraries.glideCompose
     implementation libraries.glideTransformations

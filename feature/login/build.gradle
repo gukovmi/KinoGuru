@@ -12,7 +12,7 @@ dependencies {
     implementation libraries.composeMaterial
     implementation libraries.composeUiTooling
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
     implementation libraries.firebaseAuthKtx
     implementation platform(libraries.firebaseBom)
     implementation libraries.playServicesAuth

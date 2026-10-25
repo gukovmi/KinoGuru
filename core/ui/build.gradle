@@ -11,6 +11,6 @@ dependencies {
     implementation libraries.composeFoundation
     implementation libraries.composeMaterial
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
     implementation libraries.material
 }

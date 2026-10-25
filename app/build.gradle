@@ -28,7 +28,7 @@ dependencies {
     implementation libraries.androidxCoreKtx
     implementation libraries.cicerone
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
     implementation libraries.datastorePreferences
     implementation libraries.firebaseAuthKtx
     implementation libraries.gson

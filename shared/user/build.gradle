@@ -5,7 +5,7 @@ dependencies {
     implementation platform(libraries.firebaseBom)
     implementation libraries.playServicesAuth
     implementation libraries.dagger
-    kapt libraries.daggerCompiler
+    ksp libraries.daggerCompiler
 
     testImplementation project(":core-test-unit")
     testImplementation libraries.junitJupiter
