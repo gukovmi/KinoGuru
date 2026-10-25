@@ -49,6 +49,8 @@ class MovieSearchViewModel @Inject constructor(
         get() = _state.value as? ScreenState.Content
 
     fun start() {
+        if (_state.value != ScreenState.Initial) return
+
         viewModelScope.launch { observeQuery() }
 
         _state.value = ScreenState.Content(

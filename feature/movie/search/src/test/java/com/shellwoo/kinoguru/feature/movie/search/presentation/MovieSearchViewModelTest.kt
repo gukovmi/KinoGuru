@@ -21,6 +21,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
 import org.mockito.junit.jupiter.MockitoExtension
+import org.mockito.kotlin.any
 import org.mockito.kotlin.clearInvocations
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
@@ -84,6 +85,18 @@ class MovieSearchViewModelTest {
         viewModel.start()
 
         verify(stateObserver).onChanged(expectedContent)
+    }
+
+    @Test
+    fun `start, start again EXPECT content state not reset`() = runTest {
+        whenever(isMovieSearchOnboardingShowedUseCase()).thenReturn(flowOf(true))
+        viewModel.state.observeForever(stateObserver)
+        viewModel.start()
+        clearInvocations(stateObserver)
+
+        viewModel.start()
+
+        verify(stateObserver, never()).onChanged(any())
     }
 
     @Test
