@@ -13,9 +13,16 @@ import retrofit2.converter.gson.GsonConverterFactory
 @Module
 class MovieDataModule {
 
+    private companion object {
+        const val AUTHORIZATION_HEADER = "Authorization"
+    }
+
     @Provides
     fun provideHttpLoggingInterceptor(): HttpLoggingInterceptor =
-        HttpLoggingInterceptor().apply { setLevel(HttpLoggingInterceptor.Level.BODY) }
+        HttpLoggingInterceptor().apply {
+            setLevel(HttpLoggingInterceptor.Level.BODY)
+            redactHeader(AUTHORIZATION_HEADER)
+        }
 
     @Provides
     fun provideTheMovieDbOkHttpClient(
@@ -24,10 +31,10 @@ class MovieDataModule {
     ): OkHttpClient =
         OkHttpClient.Builder()
             .addInterceptor { chain ->
-                val url = chain.request().url.newBuilder()
-                    .addQueryParameter("api_key", BuildConfig.THE_MOVIE_DB_API_KEY)
+                val request = chain.request().newBuilder()
+                    .header(AUTHORIZATION_HEADER, "Bearer ${BuildConfig.THE_MOVIE_DB_READ_ACCESS_TOKEN}")
                     .build()
-                chain.proceed(chain.request().newBuilder().url(url).build())
+                chain.proceed(request)
             }
             .addInterceptor(httpLoggingInterceptor)
             .addInterceptor(errorInterceptor)
