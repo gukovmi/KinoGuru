@@ -1,5 +1,5 @@
 ext {
-	compileSdkVer = 34
+	compileSdkVer = 36
 	targetSdkVer = 32
 	minSdkVer = 24
 }
