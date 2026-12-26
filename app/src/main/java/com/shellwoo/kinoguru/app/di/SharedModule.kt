@@ -1,5 +1,6 @@
 package com.shellwoo.kinoguru.app.di
 
+import com.shellwoo.kinoguru.shared.account.di.AccountDataModule
 import com.shellwoo.kinoguru.shared.auth.di.AuthDataModule
 import com.shellwoo.kinoguru.shared.error.di.ErrorModule
 import com.shellwoo.kinoguru.shared.language.di.LanguageDataModule
@@ -10,6 +11,7 @@ import dagger.Module
 
 @Module(
     includes = [
+        AccountDataModule::class,
         AuthDataModule::class,
         ErrorModule::class,
         LanguageDataModule::class,

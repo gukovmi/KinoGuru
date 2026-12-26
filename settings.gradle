@@ -29,6 +29,7 @@ def modules = [
         ':feature-profile'     : 'feature/profile',
         ':feature-splash'      : 'feature/splash',
         ':feature-theme'       : 'feature/theme',
+        ':shared-account'     : 'shared/account',
         ':shared-auth'        : 'shared/auth',
         ':shared-error'        : 'shared/error',
         ':shared-movie'        : 'shared/movie',
