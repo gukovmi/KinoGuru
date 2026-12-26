@@ -1,0 +1,14 @@
+apply from: "$rootDir/dependencies.gradle"
+
+dependencies {
+    implementation libraries.dagger
+    ksp libraries.daggerCompiler
+    implementation libraries.gson
+    implementation libraries.retrofit
+
+    testImplementation libraries.junitJupiter
+    testImplementation libraries.mockitoCore
+    testImplementation libraries.mockitoJunit
+    testImplementation libraries.mockitoKotlin
+    testImplementation libraries.kotlinxCoroutinesTest
+}

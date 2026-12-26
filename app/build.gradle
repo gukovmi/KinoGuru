@@ -18,6 +18,7 @@ dependencies {
     implementation project(":feature-profile")
     implementation project(":feature-splash")
     implementation project(":feature-theme")
+    implementation project(":shared-auth")
     implementation project(":shared-error")
     implementation project(":shared-movie")
     implementation project(":shared-language")
