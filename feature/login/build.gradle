@@ -4,18 +4,19 @@ apply from: "$rootDir/dependencies.gradle"
 dependencies {
     implementation project(":core-coroutines")
     implementation project(":core-di")
-    implementation project(":core-ui")
     implementation project(":core-presentation")
+    implementation project(":core-ui")
+    implementation project(":shared-auth")
+    implementation project(":shared-error")
+    implementation project(":shared-session")
 
+    implementation libraries.androidxBrowser
     implementation libraries.androidxFragmentKtx
     implementation libraries.cicerone
     implementation libraries.composeMaterial
     implementation libraries.composeUiTooling
     implementation libraries.dagger
     ksp libraries.daggerCompiler
-    implementation libraries.firebaseAuthKtx
-    implementation platform(libraries.firebaseBom)
-    implementation libraries.playServicesAuth
 
     testImplementation project(":core-test-unit")
     testImplementation libraries.junitJupiter

@@ -10,12 +10,8 @@ class AuthRepositoryImpl @Inject constructor(
     private val authApi: AuthApi,
 ) : AuthRepository {
 
-    private companion object {
-        const val REDIRECT_TO = "kinoguru://auth"
-    }
-
-    override suspend fun createRequestToken(): String =
-        authApi.createRequestToken(CreateRequestTokenRequestModel(REDIRECT_TO)).requestToken
+    override suspend fun createRequestToken(redirectTo: String): String =
+        authApi.createRequestToken(CreateRequestTokenRequestModel(redirectTo)).requestToken
 
     override suspend fun createAccessToken(requestToken: String): String =
         authApi.createAccessToken(CreateAccessTokenRequestModel(requestToken)).accessToken

@@ -1,36 +1,33 @@
 package com.shellwoo.kinoguru.feature.login.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.shellwoo.kinoguru.feature.login.R
+import com.shellwoo.kinoguru.feature.login.presentation.LoginState
 
 @Composable
 fun LoginScreen(
-    onGoogleButtonClick: () -> Unit
+    state: LoginState,
+    onSignInClick: () -> Unit,
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
-        Button(
-            modifier = Modifier.align(Alignment.Center),
-            onClick = onGoogleButtonClick,
-        ) {
-            Image(
-                modifier = Modifier.padding(end = 8.dp),
-                painter = painterResource(R.drawable.google_logo),
-                contentDescription = null,
-            )
+        when (state) {
+            LoginState.Initial, LoginState.RequestTokenError, is LoginState.Approval, is LoginState.SessionError -> Button(
+                modifier = Modifier.align(Alignment.Center),
+                onClick = onSignInClick,
+            ) {
+                Text(text = stringResource(R.string.login_tmdb_button))
+            }
 
-            Text(text = stringResource(R.string.login_google_button))
+            LoginState.RequestTokenLoading, LoginState.SessionLoading -> CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
         }
     }
 }
@@ -38,5 +35,8 @@ fun LoginScreen(
 @Preview
 @Composable
 fun LoginScreenPreview() {
-    LoginScreen {}
+    LoginScreen(
+        state = LoginState.Initial,
+        onSignInClick = {},
+    )
 }

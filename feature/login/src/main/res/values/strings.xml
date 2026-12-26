@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="login_sign_in_error">There was an error during authorization! Try another method or try again later</string>
-    <string name="login_google_button">Sign in With Google</string>
+    <string name="login_tmdb_button">Sign in with TMDB</string>
 </resources>

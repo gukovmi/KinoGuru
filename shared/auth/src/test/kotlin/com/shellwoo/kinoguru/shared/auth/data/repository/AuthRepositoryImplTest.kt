@@ -23,10 +23,11 @@ class AuthRepositoryImplTest {
 
     @Test
     fun `create request token EXPECT request token`() = runTest {
+        val redirectTo = "kinoguru://auth"
         val requestToken = "request_token"
-        whenever(api.createRequestToken(CreateRequestTokenRequestModel("kinoguru://auth"))).thenReturn(RequestTokenModel(requestToken))
+        whenever(api.createRequestToken(CreateRequestTokenRequestModel(redirectTo))).thenReturn(RequestTokenModel(requestToken))
 
-        val actual = repository.createRequestToken()
+        val actual = repository.createRequestToken(redirectTo)
 
         assertEquals(requestToken, actual)
     }
