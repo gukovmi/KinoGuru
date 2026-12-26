@@ -1,8 +1,7 @@
-package com.shellwoo.kinoguru.shared.movie.di
+package com.shellwoo.kinoguru.app.di
 
+import com.shellwoo.kinoguru.app.BuildConfig
 import com.shellwoo.kinoguru.shared.error.ErrorInterceptor
-import com.shellwoo.kinoguru.shared.movie.BaseUrls
-import com.shellwoo.kinoguru.shared.movie.BuildConfig
 import dagger.Module
 import dagger.Provides
 import okhttp3.OkHttpClient
@@ -11,10 +10,11 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 @Module
-class MovieDataModule {
+class NetworkModule {
 
     private companion object {
         const val AUTHORIZATION_HEADER = "Authorization"
+        const val THE_MOVIE_DB_API_URL = "https://api.themoviedb.org/3/"
     }
 
     @Provides
@@ -43,7 +43,7 @@ class MovieDataModule {
     @Provides
     fun provideTheMovieDbRetrofit(okHttpClient: OkHttpClient): Retrofit =
         Retrofit.Builder()
-            .baseUrl(BaseUrls.THE_MOVIE_DB_API)
+            .baseUrl(THE_MOVIE_DB_API_URL)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()

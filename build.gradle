@@ -29,6 +29,8 @@ subprojects {
                 versionName "1.0"
                 resConfigs "en,ru"
 
+                buildConfigField "String", "THE_MOVIE_DB_READ_ACCESS_TOKEN", findProperty("THE_MOVIE_DB_READ_ACCESS_TOKEN") ?: '""'
+
                 testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
             }
 
@@ -45,7 +47,6 @@ subprojects {
         android {
             defaultConfig {
                 buildConfigField "String", "FIREBASE_SERVER_CLIENT_ID", findProperty("KINO_GURU_SERVER_CLIENT_ID") ?: '""'
-                buildConfigField "String", "THE_MOVIE_DB_READ_ACCESS_TOKEN", findProperty("THE_MOVIE_DB_READ_ACCESS_TOKEN") ?: '""'
             }
         }
     }

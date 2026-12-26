@@ -36,6 +36,7 @@ dependencies {
     implementation libraries.okhttpLoggingInterceptor
     implementation libraries.playServicesAuth
     implementation libraries.retrofit
+    implementation libraries.retrofitConverterGson
     implementation platform(libraries.firebaseBom)
 
     testImplementation libraries.junitJupiter

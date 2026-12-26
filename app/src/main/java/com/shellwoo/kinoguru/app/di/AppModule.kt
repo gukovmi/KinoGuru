@@ -5,8 +5,9 @@ import dagger.Module
 @Module(
     includes = [
         AnimationModule::class,
-        NavigationCiceroneModule::class,
         NavigationBindsModule::class,
+        NavigationCiceroneModule::class,
+        NetworkModule::class,
         SharedModule::class,
     ]
 )
