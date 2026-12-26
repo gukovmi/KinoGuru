@@ -21,6 +21,7 @@ abstract class ThemeDataModule {
             Gson()
 
         @Provides
+        @ThemeDataStoreQualifier
         fun provideThemeDataStore(context: Context): DataStore<Preferences> =
             context.themeDataStore
     }

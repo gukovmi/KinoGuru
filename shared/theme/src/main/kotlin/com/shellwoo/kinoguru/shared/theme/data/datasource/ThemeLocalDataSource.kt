@@ -5,13 +5,14 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.gson.Gson
+import com.shellwoo.kinoguru.shared.theme.di.ThemeDataStoreQualifier
 import com.shellwoo.kinoguru.shared.theme.domain.entity.Theme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class ThemeLocalDataSource @Inject constructor(
-    private val dataStore: DataStore<Preferences>,
+    @ThemeDataStoreQualifier private val dataStore: DataStore<Preferences>,
     private val gson: Gson,
 ) {
 
