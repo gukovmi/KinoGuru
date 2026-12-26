@@ -14,7 +14,7 @@ class NetworkModule {
 
     private companion object {
         const val AUTHORIZATION_HEADER = "Authorization"
-        const val THE_MOVIE_DB_API_URL = "https://api.themoviedb.org/3/"
+        const val THE_MOVIE_DB_API_URL = "https://api.themoviedb.org/"
     }
 
     @Provides

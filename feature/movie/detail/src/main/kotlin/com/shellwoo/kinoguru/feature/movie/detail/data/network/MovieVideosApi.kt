@@ -7,7 +7,7 @@ import retrofit2.http.Query
 
 interface MovieVideosApi {
 
-    @GET("movie/{movie_id}/videos")
+    @GET("3/movie/{movie_id}/videos")
     suspend fun getAll(
         @Path("movie_id") id: Int,
         @Query("language") language: String,
